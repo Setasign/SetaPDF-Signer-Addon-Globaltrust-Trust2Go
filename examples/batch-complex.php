@@ -15,6 +15,7 @@ use setasign\SetaPDF2\Core\Reader\FileReader;
 use setasign\SetaPDF2\Core\Reader\StringReader;
 use setasign\SetaPDF2\Core\Writer\FileInterface as FileWriterInterface;
 use setasign\SetaPDF2\Core\Writer\FileWriter;
+use setasign\SetaPDF2\Signer\PemHelper;
 use setasign\SetaPDF2\Signer\Signature\Appearance\Dynamic as DynamicAppearance;
 use setasign\SetaPDF2\Signer\Signature\Module\Pades;
 use setasign\SetaPDF2\Signer\SignatureField;
@@ -55,7 +56,7 @@ $client = new Client(
 
 $batch = new Batch($client, $requestId, $certificateSerialNumber);
 $batch->getTrustedCertificates()
-    ->add(SetaPDF_Signer_Pem::extractFromFile($caBundle));
+    ->add(PemHelper::extractFromFile($caBundle));
 
 // create a re-usable array of filenames (in/out)
 $files = [
